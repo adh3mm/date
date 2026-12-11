@@ -465,6 +465,34 @@
     18%{opacity:.9}
     100%{transform:translateY(calc(-1 * var(--h))) rotate(var(--r)) scale(1);opacity:0}
   }
+
+  /* roses: a soft shower on the plan step, drawn inline, no images */
+  .cheer .rose{
+    position:absolute;left:var(--x);top:-36px;width:var(--s);height:var(--s);
+    bottom:auto;font-size:0;opacity:0;
+    animation:roseFall var(--dur) cubic-bezier(.42,.06,.52,.96) forwards;
+    animation-delay:var(--delay);will-change:transform,opacity;
+  }
+  .cheer .rose svg{display:block;width:100%;height:100%}
+  @keyframes roseFall{
+    0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg)) scale(.92);opacity:0}
+    9%{opacity:.92}
+    50%{transform:translate3d(var(--sway,14px),calc(var(--h) * .5),0) rotate(var(--r1,24deg)) scale(1)}
+    86%{opacity:.8}
+    100%{transform:translate3d(calc(-1 * var(--sway,14px)),var(--h),0) rotate(var(--r2,52deg)) scale(.97);opacity:0}
+  }
+  .cheer .bloom{
+    position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+    bottom:auto;font-size:0;opacity:0;transform-origin:50% 50%;
+    animation:bloomIn 3.6s var(--ease) forwards;animation-delay:var(--delay);
+  }
+  .cheer .bloom svg{display:block;width:100%;height:100%}
+  @keyframes bloomIn{
+    0%{transform:scale(.22) rotate(-14deg);opacity:0}
+    32%{transform:scale(1) rotate(0deg);opacity:.95}
+    74%{opacity:.88}
+    100%{transform:scale(1.07) rotate(5deg);opacity:0}
+  }
   .credit{margin:0;text-align:center;font-size:10px;font-weight:500;letter-spacing:.09em;color:#C7AEB6;flex:0 0 auto}
 
   /* ---------------------------------------------------------------- sizes */
@@ -763,7 +791,7 @@
     </section>
 
   </main>
-  <p class="credit">made with ♥ · built with Replit</p>
+  <p class="credit">made with all my love ♥</p>
 </div>
 
 <iframe name="notifySink" title="notification sink" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;width:0;height:0;border:0;opacity:0;pointer-events:none"></iframe>
@@ -963,20 +991,63 @@
   }
 
   /* ---------- gentle celebration on the plan step ---------- */
+  var ROSE = '<svg viewBox="0 0 32 32" aria-hidden="true">' +
+    '<ellipse cx="9.5" cy="26.5" rx="6" ry="2.8" fill="#8FB27A" transform="rotate(-18 9.5 26.5)"/>' +
+    '<ellipse cx="22.5" cy="27" rx="5.4" ry="2.6" fill="#7FA36B" transform="rotate(16 22.5 27)"/>' +
+    '<circle cx="16" cy="16" r="11" fill="#DE4A76"/>' +
+    '<circle cx="16" cy="7.8" r="5.3" fill="#E85B82"/>' +
+    '<circle cx="23.8" cy="13.6" r="5.3" fill="#E85B82"/>' +
+    '<circle cx="20.8" cy="22.2" r="5.3" fill="#E85B82"/>' +
+    '<circle cx="11.2" cy="22.2" r="5.3" fill="#E85B82"/>' +
+    '<circle cx="8.2" cy="13.6" r="5.3" fill="#E85B82"/>' +
+    '<circle cx="16" cy="16" r="6.1" fill="#F0719A"/>' +
+    '<circle cx="16" cy="16" r="3.6" fill="#FFD9E5" opacity=".7"/>' +
+    '<circle cx="16" cy="16" r="1.6" fill="#DE4A76" opacity=".6"/>' +
+    '</svg>';
+
   function celebrate(){
     if (!cheer) return;
     cheer.innerHTML = '';
-    var marks = ['💗','💛','✨','💗','🤍','✨','💗','💛','✨','💗'];
+    var marks = ['💗','✨','💛','✨','💗'];
     for (var i = 0; i < marks.length; i++){
       var s = document.createElement('i');
       s.textContent = marks[i];
       s.style.setProperty('--x', (6 + Math.random() * 88).toFixed(1) + '%');
-      s.style.setProperty('--s', (10 + Math.random() * 12).toFixed(0) + 'px');
-      s.style.setProperty('--h', (150 + Math.random() * 190).toFixed(0) + 'px');
+      s.style.setProperty('--s', (10 + Math.random() * 10).toFixed(0) + 'px');
+      s.style.setProperty('--h', (170 + Math.random() * 180).toFixed(0) + 'px');
       s.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(0) + 'deg');
-      s.style.setProperty('--dur', (2.4 + Math.random() * 1.6).toFixed(2) + 's');
-      s.style.setProperty('--delay', (Math.random() * 0.9).toFixed(2) + 's');
+      s.style.setProperty('--dur', (3.2 + Math.random() * 1.6).toFixed(2) + 's');
+      s.style.setProperty('--delay', (Math.random() * 0.8).toFixed(2) + 's');
       cheer.appendChild(s);
+    }
+
+    /* a slow shower of roses, then two that open in place */
+    for (var r = 0; r < 26; r++){
+      var rose = document.createElement('i');
+      rose.className = 'rose';
+      rose.innerHTML = ROSE;
+      rose.style.setProperty('--x', (3 + Math.random() * 89).toFixed(1) + '%');
+      rose.style.setProperty('--s', (11 + Math.random() * 15).toFixed(0) + 'px');
+      rose.style.setProperty('--h', (420 + Math.random() * 260).toFixed(0) + 'px');
+      rose.style.setProperty('--sway', (8 + Math.random() * 16).toFixed(0) + 'px');
+      rose.style.setProperty('--r0', (Math.random() * 40 - 20).toFixed(0) + 'deg');
+      rose.style.setProperty('--r1', (Math.random() * 36 - 8).toFixed(0) + 'deg');
+      rose.style.setProperty('--r2', (Math.random() * 50 - 18).toFixed(0) + 'deg');
+      rose.style.setProperty('--dur', (4.4 + Math.random() * 2.6).toFixed(2) + 's');
+      rose.style.setProperty('--delay', (Math.random() * 3.4).toFixed(2) + 's');
+      cheer.appendChild(rose);
+    }
+    for (var b = 0; b < 4; b++){
+      var bl = document.createElement('i');
+      bl.className = 'bloom';
+      bl.innerHTML = ROSE;
+      var bx = ['6%', '79%', '16%', '68%'][b];
+      var by = ['13%', '7%', '52%', '62%'][b];
+      bl.style.setProperty('--x', bx);
+      bl.style.setProperty('--y', by);
+      bl.style.setProperty('--s', (22 + b * 2) + 'px');
+      bl.style.setProperty('--delay', (0.25 + b * 0.45).toFixed(2) + 's');
+      cheer.appendChild(bl);
     }
   }
 
@@ -1189,8 +1260,38 @@
     el.className = 'sendnote anim' + (ok ? ' ok' : '');
   }
 
-  /* if the request itself cannot get out, post the same fields as a plain form */
-  function notifyFallback(fields){
+  /* a plain form post into a hidden frame: no script request, nothing for a
+     phone browser to block, and it works on any static host */
+  function sendPicks(when, food){
+    var frame = document.getElementById('notifySink');
+    var settled = false;
+
+    function finish(ok){
+      if (settled) return;
+      settled = true;
+      setSendNote(ok ? 'sent to him 💌' : 'couldn\'t send it — copy and text it to him', ok);
+    }
+
+    setSendNote('sending it to him…', false);
+
+    if (frame){
+      frame.onload = function(){
+        var ok = false;
+        try { ok = /[?&]sent=1/.test(frame.contentWindow.location.search); } catch (e){ ok = false; }
+        finish(ok);
+      };
+    }
+
+    var fields = {
+      _subject: 'She picked a day 💌',
+      _template: 'table',
+      _captcha: 'false',
+      _next: location.origin + location.pathname + '?sent=1',
+      when: when,
+      food: food,
+      note: 'Sent by itself the moment she locked it in.'
+    };
+
     try {
       var f = document.createElement('form');
       f.method = 'POST';
@@ -1207,41 +1308,11 @@
       }
       document.body.appendChild(f);
       f.submit();
-      window.setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 9000);
-    } catch (e){}
-  }
-
-  function sendPicks(when, food){
-    var fields = {
-      _subject: 'She picked a day 💌',
-      _template: 'table',
-      _captcha: 'false',
-      when: when,
-      food: food,
-      note: 'Sent by itself the moment she locked it in.'
-    };
-    setSendNote('sending it to him…', false);
-    if (!window.fetch){
-      notifyFallback(fields);
-      setSendNote('couldn\'t send it — copy and text it to him', false);
-      return;
+      window.setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 15000);
+      window.setTimeout(function(){ finish(false); }, 13000);
+    } catch (e){
+      finish(false);
     }
-    window.fetch('https://formsubmit.co/ajax/' + NOTIFY_TO, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(fields)
-    }).then(function(r){
-      return r.json();
-    }).then(function(j){
-      if (j && (j.success === true || j.success === 'true')){
-        setSendNote('sent to him 💌', true);
-      } else {
-        setSendNote('couldn\'t send it — copy and text it to him', false);
-      }
-    }).catch(function(){
-      notifyFallback(fields);
-      setSendNote('couldn\'t send it — copy and text it to him', false);
-    });
   }
 
   /* ---------- her plan as a link he can open ---------- */
