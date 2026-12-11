@@ -212,6 +212,24 @@
   .mascot svg{display:block;width:100%;height:auto;overflow:visible}
   @keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
   .mascot.wobble{animation:bob 4.6s ease-in-out infinite, wobble .62s var(--ease)}
+  .mascot.hop{animation:bob 4.6s ease-in-out infinite, hop .64s var(--spring)}
+  @keyframes hop{
+    0%{transform:translateY(0) scale(1,1)}
+    20%{transform:translateY(5px) scale(1.07,.92)}
+    52%{transform:translateY(-28px) scale(.95,1.06)}
+    76%{transform:translateY(2px) scale(1.05,.95)}
+    100%{transform:translateY(0) scale(1,1)}
+  }
+  .mascot.sad{animation:bob 4.6s ease-in-out infinite, sadSquash 1.15s var(--ease)}
+  @keyframes sadSquash{
+    0%{transform:translateY(0) scale(1,1)}
+    26%{transform:translateY(8px) scale(1.06,.91)}
+    60%{transform:translateY(6px) scale(1.03,.95)}
+    100%{transform:translateY(0) scale(1,1)}
+  }
+  .mascot .sad-face,.mascot .happy-face{display:none}
+  .mascot.sad .face-default,.mascot.happy .face-default{display:none}
+  .mascot.sad .sad-face,.mascot.happy .happy-face{display:block}
   @keyframes wobble{
     0%{rotate:0deg}22%{rotate:-4.5deg}48%{rotate:3.4deg}72%{rotate:-1.6deg}100%{rotate:0deg}
   }
@@ -337,6 +355,7 @@
   }
   .timefield input::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer}
   .timefield input::-webkit-datetime-edit{padding:0}
+  .timefield input::placeholder{color:#C9B2BA;font-weight:600}
 
   .chip{
     appearance:none;border:1px solid rgba(222,74,118,.14);cursor:pointer;
@@ -590,8 +609,8 @@
     <section class="step on" id="s1">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-          <span class="stepno">1 / 4</span>
+          <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <span class="stepno">1 / 5</span>
         </div>
         <div class="body">
           <div class="content">
@@ -603,7 +622,7 @@
               <span class="fh c" aria-hidden="true">💗</span>
               <span class="fh d" aria-hidden="true">✨</span>
               <div class="mascot" id="mascot">
-                <svg viewBox="28 26 184 148" role="img" aria-label="a little cupid heart">
+                <svg viewBox="28 26 184 148" role="img" aria-label="a little cat">
                 <defs>
                   <radialGradient id="hg" cx="36%" cy="22%" r="88%">
                     <stop offset="0" stop-color="#FFB8CA"/>
@@ -653,19 +672,54 @@
                   </g>
                 </g>
 
-                <path d="M120 166C91 146 64 126 64 102c0-17 13-30 29-30 11 0 21 6 27 16 6-10 16-16 27-16 16 0 29 13 29 30 0 24-27 44-56 64Z" fill="url(#hg)"/>
-                <ellipse cx="86" cy="90" rx="12.5" ry="5.6" fill="url(#gloss)" transform="rotate(-30 86 90)"/>
-                <path d="M72 128c8 12 18 22 30 30" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <!-- a small soft cat, same rose gradient as the old heart -->
+                <path d="M74 88 L70 48 L108 70 Z" fill="url(#hg)"/>
+                <path d="M166 88 L170 48 L132 70 Z" fill="url(#hg)"/>
+                <path d="M82 82 L80 60 L100 73 Z" fill="#FFC2D6"/>
+                <path d="M158 82 L160 60 L140 73 Z" fill="#FFC2D6"/>
 
-                <g class="eyes">
-                  <ellipse cx="106" cy="105" rx="6.2" ry="8" fill="#3A2430"/>
-                  <ellipse cx="134" cy="105" rx="6.2" ry="8" fill="#3A2430"/>
-                  <circle cx="103.6" cy="101.4" r="1.9" fill="#fff"/>
-                  <circle cx="131.6" cy="101.4" r="1.9" fill="#fff"/>
+                <ellipse cx="120" cy="112" rx="52" ry="45" fill="url(#hg)"/>
+                <ellipse cx="94" cy="90" rx="14" ry="6" fill="url(#gloss)" transform="rotate(-28 94 90)"/>
+
+                <ellipse cx="86" cy="126" rx="9.5" ry="5" fill="#FF6E92" opacity=".34"/>
+                <ellipse cx="154" cy="126" rx="9.5" ry="5" fill="#FF6E92" opacity=".34"/>
+
+                <g class="face-default">
+                  <g class="eyes">
+                    <ellipse cx="104" cy="108" rx="6.4" ry="8.6" fill="#3A2430"/>
+                    <ellipse cx="136" cy="108" rx="6.4" ry="8.6" fill="#3A2430"/>
+                    <circle cx="101.6" cy="104" r="2" fill="#fff"/>
+                    <circle cx="133.6" cy="104" r="2" fill="#fff"/>
+                  </g>
+                  <path d="M120 116l4.8 3.6h-9.6z" fill="#C13A63"/>
+                  <path d="M120 121v3.6" stroke="#3A2430" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M113.4 129.4c2.2 3.4 5.6 3.4 7 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M126.6 129.4c1.4 3.4 4.8 3.4 7 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
                 </g>
-                <ellipse cx="83" cy="120" rx="9" ry="5" fill="#FF6E92" opacity=".34"/>
-                <ellipse cx="157" cy="120" rx="9" ry="5" fill="#FF6E92" opacity=".34"/>
-                <path d="M111 117c4.4 6.6 13.6 6.6 18 0" fill="none" stroke="#3A2430" stroke-width="3.2" stroke-linecap="round"/>
+
+                <g class="sad-face">
+                  <path d="M96 103c3 7 11 7 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M130 103c3 7 11 7 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M120 118l4.2 3.2h-8.4z" fill="#C13A63"/>
+                  <path d="M112 134c2.4-4.6 6.4-4.6 8 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M128 134c1.6-4.6 5.6-4.6 8 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M98 116c-1.4 3.4-.6 6 1.6 7.4 1.6-1.8 2-4.6.8-7.2z" fill="#9BD3F0" opacity=".9"/>
+                </g>
+
+                <g class="happy-face">
+                  <path d="M96 111c3-8 11-8 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M130 111c3-8 11-8 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M120 116l4.2 3.2h-8.4z" fill="#C13A63"/>
+                  <path d="M111 124c2 8 16 8 18 0-3 2.6-15 2.6-18 0z" fill="#C13A63"/>
+                  <path d="M117 130c1.6 4.6 4.4 4.6 6 0z" fill="#FF8FAE"/>
+                </g>
+
+                <g stroke="#FFFFFF" stroke-opacity=".62" stroke-width="2.1" stroke-linecap="round">
+                  <path d="M96 124 L70 117"/>
+                  <path d="M96 133 L70 133"/>
+                  <path d="M144 124 L170 117"/>
+                  <path d="M144 133 L170 133"/>
+                </g>
 
                 <path class="spark" d="M196 62l2.8 6.9 6.9 2.8-6.9 2.8-2.8 6.9-2.8-6.9-6.9-2.8 6.9-2.8z" fill="#F0A35E"/>
                 <path class="spark b" d="M44 56l2.1 5.2 5.2 2.1-5.2 2.1-2.1 5.2-2.1-5.2-5.2-2.1 5.2-2.1z" fill="#F0A35E"/>
@@ -689,8 +743,8 @@
     <section class="step" id="s2">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i></div>
-          <span class="stepno">2 / 4</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <span class="stepno">2 / 5</span>
         </div>
         <div class="body">
           <div class="content">
@@ -726,8 +780,8 @@
     <section class="step" id="s3">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i></div>
-          <span class="stepno">3 / 4</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></div>
+          <span class="stepno">3 / 5</span>
         </div>
         <div class="body">
           <div class="content">
@@ -736,19 +790,46 @@
           <div class="grid anim" id="grid" style="--i:3"></div>
           </div>
           <div class="foot">
-            <button class="btn wide anim" id="toSummary" style="--i:4" type="button" disabled><span class="lbl">Lock it in</span><span class="arr">→</span></button>
+            <button class="btn wide anim" id="toSummary" style="--i:4" type="button" disabled><span class="lbl">Next</span><span class="arr">→</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4 · the plan -->
+    <!-- 4 · where -->
+    <section class="step" id="sPlace">
+      <div class="card">
+        <div class="topbar anim" style="--i:0">
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i></div>
+          <span class="stepno">4 / 5</span>
+        </div>
+        <div class="body">
+          <div class="content">
+          <p class="kicker anim" style="--i:1">SOMEWHERE WE BOTH LIKE 📍</p>
+          <h2 class="title sm anim" style="--i:2">Where shall we meet?</h2>
+          <div class="fieldset anim" style="--i:3">
+            <span class="lab">Place</span>
+            <label class="timefield" for="placeInput">
+              <span class="tf-ico" aria-hidden="true">&#128205;</span>
+              <input id="placeInput" type="text" placeholder="a cafe, the park, the usual spot..." maxlength="60" autocomplete="off" aria-label="Where we meet">
+            </label>
+            <p class="echo anim" id="placeEcho" style="--i:4"></p>
+          </div>
+          </div>
+          <div class="foot">
+            <button class="btn wide anim" id="toPlan" style="--i:5" type="button" disabled><span class="lbl">Lock it in</span><span class="arr">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · the plan -->
     <section class="step" id="s4">
       <div class="card">
         <div class="cheer" id="cheer" aria-hidden="true"></div>
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div>
-          <span class="stepno">4 / 4</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div>
+          <span class="stepno">5 / 5</span>
         </div>
         <div class="body">
           <div class="content">
@@ -756,6 +837,7 @@
           <h2 class="title sm anim" style="--i:2">Look at us, being all organised</h2>
           <div class="ticket anim" style="--i:3">
             <div class="srow"><span class="slabel">WHEN</span><span class="sval" id="sumWhen">—</span></div>
+            <div class="srow"><span class="slabel">PLACE</span><span class="sval" id="sumPlace">—</span></div>
             <div class="srow"><span class="slabel">FOOD</span><span class="sval" id="sumFood">—</span></div>
             <div class="perf" aria-hidden="true"></div>
             <p class="tnote" id="planText"></p>
@@ -782,6 +864,7 @@
             <h2 class="title sm anim" style="--i:2">Here's what she picked</h2>
             <div class="ticket anim" style="--i:3">
               <div class="srow"><span class="slabel">WHEN</span><span class="sval" id="shareWhen">&mdash;</span></div>
+              <div class="srow"><span class="slabel">PLACE</span><span class="sval" id="sharePlace">&mdash;</span></div>
               <div class="srow"><span class="slabel">FOOD</span><span class="sval" id="shareFood">&mdash;</span></div>
               <div class="perf" aria-hidden="true"></div>
               <p class="tnote" id="shareNote"></p>
@@ -827,7 +910,7 @@
     ['Pasta','🍝'],['Tacos','🌮'],['Ramen','🍜'],
     ['I\'ll cook','🥘']
   ];
-  var dayVal = '', timeVal = '', chosenFood = '', planText = '';
+  var dayVal = '', timeVal = '', chosenFood = '', planText = '', placeVal = '';
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function isoOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -891,6 +974,14 @@
     yesBtn.classList.add('pop');
   }
 
+  var lastSad = 0;
+  function catMood(cls, ms){
+    mascot.classList.remove('hop','sad','happy','wobble');
+    void mascot.offsetWidth;
+    mascot.classList.add(cls);
+    if (ms) window.setTimeout(function(){ mascot.classList.remove(cls); }, ms);
+  }
+
   function wobble(){
     mascot.classList.remove('wobble');
     void mascot.offsetWidth;
@@ -908,6 +999,11 @@
     scale = Math.max(0.42, scale * 0.88);
     growYes();
     wobble();
+    var now = Date.now();
+    if (now - lastSad > 700){
+      lastSad = now;
+      catMood('sad', 1200);
+    }
 
     var w = b.w * scale, h = b.h * scale, pad = 12;
     var minX = st.left + pad + w / 2;
@@ -1159,7 +1255,10 @@
     Sound.pick('yes');
     var c = centerOf(yesBtn);
     burst(c.x, c.y);
-    window.setTimeout(function(){ show('s2'); }, 170);
+    catMood('hop', 660);
+    mascot.classList.add('happy');
+    window.setTimeout(function(){ mascot.classList.remove('happy'); }, 1500);
+    window.setTimeout(function(){ show('s2'); }, 640);
   });
 
   toFood.addEventListener('click', function(){ show('s3'); });
@@ -1188,21 +1287,40 @@
   });
   var chosenEmoji = '';
 
-  toSum.addEventListener('click', function(){
+  toSum.addEventListener('click', function(){ show('sPlace'); });
+
+  /* ---------- where they meet ---------- */
+  var placeInput = document.getElementById('placeInput');
+  var toPlan = document.getElementById('toPlan');
+  var placeEcho = document.getElementById('placeEcho');
+
+  placeInput.addEventListener('input', function(){
+    placeVal = placeInput.value.replace(/\s+/g, ' ').trim();
+    toPlan.disabled = !placeVal;
+    placeEcho.textContent = placeVal ? 'we\'ll be at ' + placeVal : '';
+  });
+
+  function buildPlan(){
     var when = prettyDate(dayVal) + ' · ' + prettyTime(timeVal);
+    var food = chosenFood + (chosenEmoji ? ' ' + chosenEmoji : '');
     document.getElementById('sumWhen').textContent = when;
-    document.getElementById('sumFood').textContent = chosenFood + ' ' + chosenEmoji;
+    document.getElementById('sumPlace').textContent = placeVal || '—';
+    document.getElementById('sumFood').textContent = food;
     var foodLine = chosenFood === 'I\'ll cook'
       ? 'and you\'re cooking for me ' + chosenEmoji
-      : 'and we\'re getting ' + chosenFood + ' ' + chosenEmoji;
-    planText = 'So it\'s official 🥰\n' + when + '\n' + foodLine + '\ncome hungry x';
+      : 'and we\'re getting ' + food;
+    planText = 'So it\'s official 🥰\n' + when + '\n' +
+               (placeVal ? 'at ' + placeVal + '\n' : '') +
+               foodLine + '\ncome hungry x';
     document.getElementById('planText').textContent = planText;
     setCopyLabel('Copy it instead');
     copyBtn.disabled = false;
     var wa = document.getElementById('waSend');
     if (wa) wa.href = waLink(planText);
     show('s4');
-  });
+  }
+
+  toPlan.addEventListener('click', function(){ buildPlan(); });
 
   function setCopyLabel(t){
     var l = copyBtn.querySelector('.lbl');
@@ -1262,7 +1380,8 @@
   function shareUrl(){
     var q = '?d=' + encodeURIComponent(dayVal) +
             '&t=' + encodeURIComponent(timeVal) +
-            '&f=' + encodeURIComponent(chosenFood);
+            '&f=' + encodeURIComponent(chosenFood) +
+            '&p=' + encodeURIComponent(placeVal);
     return location.origin + location.pathname + q;
   }
 
@@ -1275,6 +1394,7 @@
     var d = (q.get('d') || '').trim();
     var t = (q.get('t') || '').trim();
     var f = (q.get('f') || '').trim().slice(0, 40);
+    var p = (q.get('p') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !/^\d{2}:\d{2}$/.test(t) || !f) return;
     var probe = new Date(d + 'T12:00:00');
     if (isNaN(probe.getTime())) return;
@@ -1285,8 +1405,10 @@
     var food = f + (emoji ? ' ' + emoji : '');
 
     document.getElementById('shareWhen').textContent = when;
+    document.getElementById('sharePlace').textContent = p || '—';
     document.getElementById('shareFood').textContent = food;
     document.getElementById('shareNote').textContent = when + '\n' +
+      (p ? 'at ' + p + '\n' : '') +
       (f === 'I\'ll cook' ? 'and she\'s cooking for you' : 'and you\'re getting ' + food) + '\nsee you then x';
 
     var steps = document.querySelectorAll('.step');
