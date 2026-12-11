@@ -270,8 +270,65 @@
   .fieldset{width:100%;display:flex;flex-direction:column;gap:9px;text-align:left}
   .lab{font-size:9.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);padding-left:3px}
   .chips{display:grid;gap:7px}
-  .days{grid-template-columns:repeat(4,1fr)}
-  .times{grid-template-columns:repeat(3,1fr)}
+
+  /* free day picker (any day, any month) */
+  .cal{
+    border:1px solid rgba(222,74,118,.14);
+    background:linear-gradient(180deg,#FFFFFF,#FFFBF9);
+    border-radius:16px;padding:9px 9px 8px;box-shadow:var(--sh-tile);
+  }
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 1px 7px}
+  .cal-title{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .cal-nav{
+    appearance:none;border:1px solid rgba(222,74,118,.16);cursor:pointer;
+    background:linear-gradient(180deg,#FFFFFF,#FFF7F4);color:var(--rose-deep);
+    width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+    font:inherit;font-size:13px;line-height:1;padding:0 0 1px;box-shadow:var(--sh-tile);
+    transition:transform .22s var(--spring),opacity .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cal-nav:active{transform:scale(.92)}
+  .cal-nav:disabled{opacity:.28;cursor:default;transform:none}
+  .cal-nav:focus-visible{outline:none;box-shadow:var(--ring)}
+  .cal-wd,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-wd{margin-bottom:3px}
+  .cal-wd i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-align:center}
+  .cal-grid .pad{display:block}
+  .cal-day{
+    appearance:none;border:1px solid transparent;background:transparent;cursor:pointer;
+    border-radius:10px;padding:7px 0;font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--ink);line-height:1;text-align:center;
+    transition:transform .22s var(--spring),background .18s ease,color .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cal-day:hover{background:rgba(222,74,118,.07)}
+  .cal-day:active{transform:scale(.93)}
+  .cal-day:focus-visible{outline:none;box-shadow:var(--ring)}
+  .cal-day.past{color:#DCC8CF;cursor:default;background:transparent;transform:none}
+  .cal-day.today{box-shadow:inset 0 0 0 1.5px rgba(222,74,118,.26)}
+  .cal-day.sel{
+    background:linear-gradient(180deg,#E85B82,#D03D68);color:#fff;
+    box-shadow:var(--sh-btn);animation:chipPop .34s var(--spring);
+  }
+  .cal-day.sel.today{box-shadow:var(--sh-btn)}
+
+  /* free time picker */
+  .timefield{
+    display:flex;align-items:center;gap:9px;cursor:pointer;
+    border:1px solid rgba(222,74,118,.14);
+    background:linear-gradient(180deg,#FFFFFF,#FFFBF9);
+    border-radius:14px;padding:12px 14px;box-shadow:var(--sh-tile);
+    transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  .timefield:focus-within{border-color:rgba(222,74,118,.32);box-shadow:var(--sh-tile),var(--ring)}
+  .timefield .tf-ico{font-size:14px;line-height:1;opacity:.9}
+  .timefield input{
+    appearance:none;-webkit-appearance:none;border:0;background:transparent;margin:0;padding:0;
+    font:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--ink);
+    width:100%;min-width:0;outline:none;
+  }
+  .timefield input::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer}
+  .timefield input::-webkit-datetime-edit{padding:0}
 
   .chip{
     appearance:none;border:1px solid rgba(222,74,118,.14);cursor:pointer;
@@ -416,7 +473,6 @@
     .wrap{max-width:430px;height:min(calc(100dvh - 30px), 900px)}
     .card{padding:19px 22px 19px;border-radius:36px}
     :root{--fs-h1:clamp(34px,8.2vw,42px);--fs-h2:clamp(26px,6.4vw,31px)}
-    .days{grid-template-columns:repeat(4,1fr);gap:8px}
   }
   @media (max-height:700px){
     .mascot{width:clamp(140px,38vw,170px)}
@@ -579,9 +635,20 @@
           <h2 class="title sm anim" style="--i:2">So... when are you free?</h2>
           <div class="fieldset anim" style="--i:3">
             <span class="lab">Day</span>
-            <div class="chips days" id="days" role="group" aria-label="Day"></div>
+            <div class="cal" id="cal">
+              <div class="cal-head">
+                <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&lsaquo;</button>
+                <span class="cal-title" id="calTitle" aria-live="polite">&mdash;</span>
+                <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rsaquo;</button>
+              </div>
+              <div class="cal-wd" aria-hidden="true"><i>S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i></div>
+              <div class="cal-grid" id="calGrid" role="group" aria-label="Pick a day"></div>
+            </div>
             <span class="lab" style="margin-top:7px">Time</span>
-            <div class="chips times" id="times" role="group" aria-label="Time"></div>
+            <label class="timefield" for="timeInput">
+              <span class="tf-ico" aria-hidden="true">&#128336;</span>
+              <input id="timeInput" type="time" step="300" aria-label="Pick a time" autocomplete="off">
+            </label>
           </div>
           <p class="echo anim" id="echo" style="--i:4"></p>
           </div>
@@ -651,8 +718,11 @@
   var yesBtn  = document.getElementById('yes');
   var noBtn   = document.getElementById('no');
   var mascot  = document.getElementById('mascot');
-  var daysEl  = document.getElementById('days');
-  var timesEl = document.getElementById('times');
+  var calGrid  = document.getElementById('calGrid');
+  var calTitle = document.getElementById('calTitle');
+  var calPrev  = document.getElementById('calPrev');
+  var calNext  = document.getElementById('calNext');
+  var timeInput = document.getElementById('timeInput');
   var toFood  = document.getElementById('toFood');
   var echo    = document.getElementById('echo');
   var grid    = document.getElementById('grid');
@@ -665,8 +735,6 @@
     ['Pasta','🍝'],['Tacos','🌮'],['Ramen','🍜'],
     ['I\'ll cook','🥘']
   ];
-  var TIMES = ['12:00','15:00','18:00','19:00','20:00','21:00'];
-
   var dayVal = '', timeVal = '', chosenFood = '', planText = '';
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -674,7 +742,9 @@
 
   function prettyDate(v){
     var d = new Date(v + 'T12:00:00');
-    return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }).toUpperCase();
+    var opts = { weekday:'short', day:'numeric', month:'short' };
+    if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+    return d.toLocaleDateString('en-GB', opts).toUpperCase();
   }
   function prettyTime(v){
     var p = v.split(':'), h = parseInt(p[0], 10), m = p[1];
@@ -846,50 +916,89 @@
     }
   }
 
-  /* ---------- day + time ---------- */
-  function selectIn(container, btn){
-    var all = container.querySelectorAll('.chip');
-    for (var i = 0; i < all.length; i++){
-      all[i].classList.remove('sel');
-      all[i].setAttribute('aria-pressed', 'false');
+  /* ---------- day + time (any day, any month, any time) ---------- */
+  var MONTHS = ['January','February','March','April','May','June',
+                'July','August','September','October','November','December'];
+  var MAX_AHEAD = 36;
+
+  var today   = new Date();
+  var todayIso = isoOf(today);
+  var view = { y: today.getFullYear(), m: today.getMonth() };
+
+  function monthsAhead(){
+    return (view.y - today.getFullYear()) * 12 + (view.m - today.getMonth());
+  }
+
+  function renderCal(){
+    calTitle.textContent = MONTHS[view.m] + ' ' + view.y;
+    calPrev.disabled = monthsAhead() <= 0;
+    calNext.disabled = monthsAhead() >= MAX_AHEAD;
+
+    while (calGrid.firstChild) calGrid.removeChild(calGrid.firstChild);
+
+    var lead = new Date(view.y, view.m, 1).getDay();
+    var dim  = new Date(view.y, view.m + 1, 0).getDate();
+
+    for (var p = 0; p < lead; p++){
+      var pad = document.createElement('i');
+      pad.className = 'pad';
+      calGrid.appendChild(pad);
     }
-    btn.classList.add('sel');
-    btn.setAttribute('aria-pressed', 'true');
+
+    for (var d = 1; d <= dim; d++){
+      (function(d){
+        var iso = isoOf(new Date(view.y, view.m, d));
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cal-day';
+        b.textContent = String(d);
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', prettyDate(iso));
+        if (iso === todayIso) b.classList.add('today');
+        if (iso < todayIso){
+          b.classList.add('past');
+          b.disabled = true;
+          b.setAttribute('aria-disabled', 'true');
+        }
+        if (iso === dayVal){
+          b.classList.add('sel');
+          b.setAttribute('aria-pressed', 'true');
+        }
+        b.addEventListener('click', function(){
+          dayVal = iso;
+          var all = calGrid.querySelectorAll('.cal-day');
+          for (var j = 0; j < all.length; j++){
+            all[j].classList.remove('sel');
+            all[j].setAttribute('aria-pressed', 'false');
+          }
+          b.classList.add('sel');
+          b.setAttribute('aria-pressed', 'true');
+          refresh();
+        });
+        calGrid.appendChild(b);
+      })(d);
+    }
   }
 
-  var today = new Date();
-  var WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  for (var i = 1; i <= 8; i++){
-    (function(i){
-      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-      var iso = isoOf(d);
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip';
-      b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = '<b>' + WD[d.getDay()] + '</b><span>' + d.getDate() + '</span>';
-      b.addEventListener('click', function(){
-        selectIn(daysEl, b);
-        dayVal = iso;
-        refresh();
-      });
-      daysEl.appendChild(b);
-    })(i);
+  function stepMonth(delta){
+    var d = new Date(view.y, view.m + delta, 1);
+    view = { y: d.getFullYear(), m: d.getMonth() };
+    renderCal();
   }
 
-  TIMES.forEach(function(t){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip t';
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span>' + prettyTime(t) + '</span>';
-    b.addEventListener('click', function(){
-      selectIn(timesEl, b);
-      timeVal = t;
-      refresh();
-    });
-    timesEl.appendChild(b);
+  calPrev.addEventListener('click', function(){ stepMonth(-1); });
+  calNext.addEventListener('click', function(){ stepMonth(1); });
+
+  timeInput.addEventListener('input', function(){
+    timeVal = timeInput.value || '';
+    refresh();
   });
+  timeInput.addEventListener('change', function(){
+    timeVal = timeInput.value || '';
+    refresh();
+  });
+
+  renderCal();
 
   function refresh(){
     var ready = !!(dayVal && timeVal);
