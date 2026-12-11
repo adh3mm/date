@@ -265,6 +265,14 @@
   .btn .arr{display:inline-block;transition:transform .24s var(--ease)}
   .btn:not(:disabled):hover .arr{transform:translateX(3px)}
   .btn .lbl{display:inline-block;transition:opacity .18s ease}
+  a.btn{text-decoration:none}
+  .btn.ghost{
+    background:linear-gradient(180deg,#FFFFFF,#FFF7F4);
+    color:#B08A96;border:1.5px solid rgba(222,74,118,.20);
+    box-shadow:0 8px 18px -14px rgba(122,42,66,.55);
+    padding:15px 20px;
+  }
+  .btn.ghost::after{display:none}
 
   /* ---------------------------------------------------------------- fields */
   .fieldset{width:100%;display:flex;flex-direction:column;gap:9px;text-align:left}
@@ -533,13 +541,6 @@
   .tnote{margin:0;padding:13px 0 14px;font-size:12.5px;line-height:1.62;color:#6B4A54;white-space:pre-line;text-align:left}
   .ticket .perf{margin-top:2px}
 
-  /* ---------------------------------------------------------------- send note */
-  .sendnote{
-    margin:0;min-height:14px;text-align:center;
-    font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--muted);
-    transition:color .25s ease;
-  }
-  .sendnote.ok{color:var(--rose-deep)}
 
   /* ---------------------------------------------------------------- sound */
   .mute{
@@ -761,8 +762,8 @@
           </div>
           </div>
           <div class="foot">
-            <p class="sendnote anim" id="sendNote" style="--i:3" aria-live="polite"></p>
-            <button class="btn wide anim" id="copy" style="--i:4" type="button"><span class="lbl">Copy plan &amp; text me</span></button>
+            <a class="btn wide anim" id="waSend" style="--i:3" href="https://wa.me/201001420145" target="_blank" rel="noopener"><span class="lbl">Send it to him on WhatsApp</span></a>
+            <button class="btn wide ghost anim" id="copy" style="--i:4" type="button"><span class="lbl">Copy it instead</span></button>
           </div>
         </div>
       </div>
@@ -794,7 +795,6 @@
   <p class="credit">made with all my love ♥</p>
 </div>
 
-<iframe name="notifySink" title="notification sink" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;width:0;height:0;border:0;opacity:0;pointer-events:none"></iframe>
 
 <button class="mute" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute music" title="Mute music">
   <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 9.4h3.1L11.8 5.6v12.8L7.3 14.6H4.2z"/><path d="M15.2 9.3a3.9 3.9 0 0 1 0 5.4"/><path d="M17.7 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
@@ -1197,9 +1197,10 @@
       : 'and we\'re getting ' + chosenFood + ' ' + chosenEmoji;
     planText = 'So it\'s official 🥰\n' + when + '\n' + foodLine + '\ncome hungry x';
     document.getElementById('planText').textContent = planText;
-    setCopyLabel('Copy plan & text me');
+    setCopyLabel('Copy it instead');
     copyBtn.disabled = false;
-    sendPicks(when, chosenFood + (chosenEmoji ? ' ' + chosenEmoji : ''));
+    var wa = document.getElementById('waSend');
+    if (wa) wa.href = waLink(planText);
     show('s4');
   });
 
@@ -1225,7 +1226,7 @@
   }
 
   function copied(){
-    setCopyLabel('Copied 💌 now paste it to me');
+    setCopyLabel('Copied 💌 now paste it to him');
     copyBtn.disabled = true;
     var c = centerOf(copyBtn);
     burst(c.x, c.y);
@@ -1250,69 +1251,11 @@
     }
   });
 
-  /* ---------- her picks reach him on their own ---------- */
-  var NOTIFY_TO = 'adhamelsharkawy302@gmail.com';
+  /* ---------- one tap, and WhatsApp opens with her answer written ---------- */
+  var WA_NUMBER = '201001420145';
 
-  function setSendNote(text, ok){
-    var el = document.getElementById('sendNote');
-    if (!el) return;
-    el.textContent = text || '';
-    el.className = 'sendnote anim' + (ok ? ' ok' : '');
-  }
-
-  /* a plain form post into a hidden frame: no script request, nothing for a
-     phone browser to block, and it works on any static host */
-  function sendPicks(when, food){
-    var frame = document.querySelector('iframe[name="notifySink"]');
-    var settled = false;
-
-    function finish(ok){
-      if (settled) return;
-      settled = true;
-      setSendNote(ok ? 'sent to him 💌' : 'couldn\'t send it — copy and text it to him', ok);
-    }
-
-    setSendNote('sending it to him…', false);
-
-    if (frame){
-      frame.onload = function(){
-        var ok = false;
-        try { ok = /[?&]sent=1/.test(frame.contentWindow.location.search); } catch (e){ ok = false; }
-        finish(ok);
-      };
-    }
-
-    var fields = {
-      _subject: 'She picked a day 💌',
-      _template: 'table',
-      _captcha: 'false',
-      _next: location.origin + location.pathname + '?sent=1',
-      when: when,
-      food: food,
-      note: 'Sent by itself the moment she locked it in.'
-    };
-
-    try {
-      var f = document.createElement('form');
-      f.method = 'POST';
-      f.action = 'https://formsubmit.co/' + NOTIFY_TO;
-      f.target = 'notifySink';
-      f.style.display = 'none';
-      for (var k in fields){
-        if (!Object.prototype.hasOwnProperty.call(fields, k)) continue;
-        var i = document.createElement('input');
-        i.type = 'hidden';
-        i.name = k;
-        i.value = fields[k];
-        f.appendChild(i);
-      }
-      document.body.appendChild(f);
-      f.submit();
-      window.setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 15000);
-      window.setTimeout(function(){ finish(false); }, 13000);
-    } catch (e){
-      finish(false);
-    }
+  function waLink(text){
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
   /* ---------- her plan as a link he can open ---------- */
