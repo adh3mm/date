@@ -1263,7 +1263,7 @@
   /* a plain form post into a hidden frame: no script request, nothing for a
      phone browser to block, and it works on any static host */
   function sendPicks(when, food){
-    var frame = document.getElementById('notifySink');
+    var frame = document.querySelector('iframe[name="notifySink"]');
     var settled = false;
 
     function finish(ok){
