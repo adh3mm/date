@@ -211,7 +211,7 @@
   }
   .mascot .bears{
     display:block;width:100%;height:auto;transform-origin:50% 58%;
-    animation:bearIn .95s var(--spring) both, breathe 4.9s ease-in-out .95s infinite;
+    animation:bearIn .95s var(--spring) both, hugPair 4.6s ease-in-out .95s infinite;
     transition:filter .35s ease;
     -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
   }
@@ -220,11 +220,13 @@
     58%{opacity:1;transform:translateY(-4px) scale(1.04)}
     100%{opacity:1;transform:translateY(0) scale(1)}
   }
-  @keyframes breathe{
-    0%,100%{transform:scale(1) rotate(0deg) translateY(0)}
-    28%{transform:scale(1.03) rotate(.9deg) translateY(-2px)}
-    54%{transform:scale(1.012) rotate(-.6deg) translateY(0)}
-    78%{transform:scale(1.024) rotate(.5deg) translateY(-1px)}
+  @keyframes hugPair{
+    0%{transform:scale(1,1) rotate(0deg) translateY(0)}
+    15%{transform:scale(1.06,.962) rotate(-1.6deg) translateY(3px)}
+    35%{transform:scale(1.01,1.035) rotate(1.8deg) translateY(-6px)}
+    55%{transform:scale(1.05,.972) rotate(-1deg) translateY(2px)}
+    78%{transform:scale(1.018,1.022) rotate(1.2deg) translateY(-3px)}
+    100%{transform:scale(1,1) rotate(0deg) translateY(0)}
   }
   .mascot .heart-f{
     position:absolute;display:block;width:16px;height:16px;pointer-events:none;
@@ -236,9 +238,9 @@
   .hf3{left:1%;bottom:16%;width:11px;height:11px;--d:-3.6s}
   .hf4{right:2%;bottom:28%;width:9px;height:9px;--d:-4.4s}
   @keyframes heartFloat{
-    0%,100%{transform:translateY(0);opacity:.45}
-    35%{transform:translateY(-8px);opacity:.9}
-    68%{transform:translateY(-2px);opacity:.7}
+    0%,100%{transform:translate(0,0) scale(1);opacity:.4}
+    30%{transform:translate(3px,-12px) scale(1.07);opacity:.95}
+    62%{transform:translate(-2px,-5px) scale(1.02);opacity:.72}
   }
   .mascot .tear{
     position:absolute;left:64%;top:50%;width:10px;height:13px;opacity:0;
@@ -577,6 +579,14 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.06s !important}
     .bg .h{display:none}
+    /* the bears moving is the whole point of this page, so they are exempt */
+    .mascot{animation:bob 4.6s ease-in-out infinite !important}
+    .mascot.wobble{animation:bob 4.6s ease-in-out infinite, wobble .62s var(--ease) !important}
+    .mascot.hop{animation:bob 4.6s ease-in-out infinite, hop .64s var(--spring) !important}
+    .mascot.sad{animation:bob 4.6s ease-in-out infinite, sadSquash 1.15s var(--ease) !important}
+    .mascot .bears{animation:bearIn .95s var(--spring) both, hugPair 4.6s ease-in-out .95s infinite !important}
+    .mascot .heart-f{animation:heartFloat 6.4s ease-in-out infinite !important}
+    .mascot.sad .tear{animation:tearDrop 1.4s ease-in !important}
   }
 
 
@@ -983,13 +993,35 @@
     return Math.hypot(x - cx, y - cy) < 44;
   }
 
-  noBtn.addEventListener('pointerenter', dodge);
-  noBtn.addEventListener('pointerdown', function(e){ e.preventDefault(); dodge(); });
-  noBtn.addEventListener('click', function(e){ e.preventDefault(); dodge(); });
-  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); }, {passive:false});
-  window.addEventListener('pointermove', function(e){
-    if (nearNo(e.clientX, e.clientY)) dodge();
+  /* the No button slips away from every attempt: hover, tap, drag, click */
+  var lastDodge = 0;
+  function runAway(e){
+    if (e && e.cancelable) e.preventDefault();
+    var now = Date.now();
+    if (now - lastDodge < 40) return;
+    lastDodge = now;
+    dodge();
+  }
+  function reached(e){
+    return e.target === noBtn || (noBtn.contains && noBtn.contains(e.target));
+  }
+
+  noBtn.addEventListener('pointerenter', runAway);
+  noBtn.addEventListener('pointerover', runAway);
+  noBtn.addEventListener('pointerdown', runAway);
+  noBtn.addEventListener('touchstart', runAway, {passive:false});
+  noBtn.addEventListener('click', runAway);
+
+  document.addEventListener('pointerdown', function(e){ if (reached(e)) runAway(e); }, true);
+  document.addEventListener('mousedown', function(e){ if (reached(e)) runAway(e); }, true);
+  document.addEventListener('touchstart', function(e){ if (reached(e)) runAway(e); }, {capture:true, passive:false});
+  document.addEventListener('pointermove', function(e){
+    if (nearNo(e.clientX, e.clientY)) runAway(null);
   }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    var t = e.touches && e.touches[0];
+    if (t && nearNo(t.clientX, t.clientY)) runAway(e);
+  }, {passive:false});
 
   /* ---------- hearts ---------- */
   function burst(x, y){
