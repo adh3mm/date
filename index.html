@@ -505,6 +505,14 @@
   .tnote{margin:0;padding:13px 0 14px;font-size:12.5px;line-height:1.62;color:#6B4A54;white-space:pre-line;text-align:left}
   .ticket .perf{margin-top:2px}
 
+  /* ---------------------------------------------------------------- send note */
+  .sendnote{
+    margin:0;min-height:14px;text-align:center;
+    font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--muted);
+    transition:color .25s ease;
+  }
+  .sendnote.ok{color:var(--rose-deep)}
+
   /* ---------------------------------------------------------------- sound */
   .mute{
     position:fixed;z-index:20;
@@ -725,6 +733,7 @@
           </div>
           </div>
           <div class="foot">
+            <p class="sendnote anim" id="sendNote" style="--i:3" aria-live="polite"></p>
             <button class="btn wide anim" id="copy" style="--i:4" type="button"><span class="lbl">Copy plan &amp; text me</span></button>
           </div>
         </div>
@@ -756,6 +765,8 @@
   </main>
   <p class="credit">made with ♥ · built with Replit</p>
 </div>
+
+<iframe name="notifySink" title="notification sink" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;width:0;height:0;border:0;opacity:0;pointer-events:none"></iframe>
 
 <button class="mute" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute music" title="Mute music">
   <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 9.4h3.1L11.8 5.6v12.8L7.3 14.6H4.2z"/><path d="M15.2 9.3a3.9 3.9 0 0 1 0 5.4"/><path d="M17.7 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
@@ -1115,8 +1126,9 @@
       : 'and we\'re getting ' + chosenFood + ' ' + chosenEmoji;
     planText = 'So it\'s official 🥰\n' + when + '\n' + foodLine + '\ncome hungry x';
     document.getElementById('planText').textContent = planText;
-    setCopyLabel('Copy plan & link');
+    setCopyLabel('Copy plan & text me');
     copyBtn.disabled = false;
+    sendPicks(when, chosenFood + (chosenEmoji ? ' ' + chosenEmoji : ''));
     show('s4');
   });
 
@@ -1166,6 +1178,71 @@
       copyFailed();
     }
   });
+
+  /* ---------- her picks reach him on their own ---------- */
+  var NOTIFY_TO = 'adhamelsharkawy302@gmail.com';
+
+  function setSendNote(text, ok){
+    var el = document.getElementById('sendNote');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'sendnote anim' + (ok ? ' ok' : '');
+  }
+
+  /* if the request itself cannot get out, post the same fields as a plain form */
+  function notifyFallback(fields){
+    try {
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = 'https://formsubmit.co/' + NOTIFY_TO;
+      f.target = 'notifySink';
+      f.style.display = 'none';
+      for (var k in fields){
+        if (!Object.prototype.hasOwnProperty.call(fields, k)) continue;
+        var i = document.createElement('input');
+        i.type = 'hidden';
+        i.name = k;
+        i.value = fields[k];
+        f.appendChild(i);
+      }
+      document.body.appendChild(f);
+      f.submit();
+      window.setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 9000);
+    } catch (e){}
+  }
+
+  function sendPicks(when, food){
+    var fields = {
+      _subject: 'She picked a day 💌',
+      _template: 'table',
+      _captcha: 'false',
+      when: when,
+      food: food,
+      note: 'Sent by itself the moment she locked it in.'
+    };
+    setSendNote('sending it to him…', false);
+    if (!window.fetch){
+      notifyFallback(fields);
+      setSendNote('couldn\'t send it — copy and text it to him', false);
+      return;
+    }
+    window.fetch('https://formsubmit.co/ajax/' + NOTIFY_TO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(fields)
+    }).then(function(r){
+      return r.json();
+    }).then(function(j){
+      if (j && (j.success === true || j.success === 'true')){
+        setSendNote('sent to him 💌', true);
+      } else {
+        setSendNote('couldn\'t send it — copy and text it to him', false);
+      }
+    }).catch(function(){
+      notifyFallback(fields);
+      setSendNote('couldn\'t send it — copy and text it to him', false);
+    });
+  }
 
   /* ---------- her plan as a link he can open ---------- */
   function shareUrl(){
@@ -1219,7 +1296,7 @@
     var BEAT = 60 / 56;             /* 56 bpm: four slow beats a chord */
     var CHORD = 4 * BEAT;
     var AHEAD = 2.0, TICK = 250;    /* seconds kept scheduled, ms between ticks */
-    var LEVEL = 0.5;
+    var LEVEL = 0.9;
 
     /* D major, I–vi–IV–V, voiced low and open */
     var CHORDS = [
@@ -1297,7 +1374,7 @@
         var notes = CHORDS[chordI % CHORDS.length];
         var len = CHORD + 2.2;
         for (var i = 0; i < notes.length; i++){
-          pad(notes[i], chordAt + i * 0.05, len, i === 0 ? 0.05 : 0.042);
+          pad(notes[i], chordAt + i * 0.05, len, i === 0 ? 0.10 : 0.08);
         }
         if (chordI % 2 === 0 || Math.random() < 0.6){
           bell(BELLS[Math.floor(Math.random() * BELLS.length)],
@@ -1325,7 +1402,7 @@
       lp.frequency.value = 1450;
       lp.Q.value = 0.4;
       bed = ctx.createGain();
-      bed.gain.value = 0.85;
+      bed.gain.value = 1.0;
       bed.connect(lp);
       lp.connect(master);
       bed.connect(verb);
