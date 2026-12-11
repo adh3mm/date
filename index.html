@@ -622,32 +622,23 @@
               <span class="fh c" aria-hidden="true">💗</span>
               <span class="fh d" aria-hidden="true">✨</span>
               <div class="mascot" id="mascot">
-                <svg viewBox="28 26 184 148" role="img" aria-label="a little cat">
+                <svg viewBox="28 26 184 148" role="img" aria-label="two little bears hugging">
                 <defs>
-                  <radialGradient id="hg" cx="36%" cy="22%" r="88%">
-                    <stop offset="0" stop-color="#FFB8CA"/>
-                    <stop offset=".40" stop-color="#F57A9C"/>
-                    <stop offset=".78" stop-color="#E4527C"/>
-                    <stop offset="1" stop-color="#C93362"/>
-                  </radialGradient>
-                  <linearGradient id="wg" x1="0" y1="1" x2=".3" y2="0">
-                    <stop offset="0" stop-color="#FFE1EB"/>
-                    <stop offset=".5" stop-color="#FFFFFF"/>
-                    <stop offset="1" stop-color="#FFF6FA"/>
+                  <linearGradient id="creamfur" x1="0" y1="0" x2=".3" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF"/>
+                    <stop offset=".55" stop-color="#FFF5EC"/>
+                    <stop offset="1" stop-color="#FBE2D3"/>
+                  </linearGradient>
+                  <linearGradient id="pinkfur" x1="0" y1="0" x2=".3" y2="1">
+                    <stop offset="0" stop-color="#FBB0C8"/>
+                    <stop offset=".55" stop-color="#F08CAE"/>
+                    <stop offset="1" stop-color="#E07098"/>
                   </linearGradient>
                   <linearGradient id="hal" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0" stop-color="#FFE0AC"/>
                     <stop offset=".45" stop-color="#F8C377"/>
                     <stop offset="1" stop-color="#E5944A"/>
                   </linearGradient>
-                  <linearGradient id="gloss" x1="0" y1="0" x2=".3" y2="1">
-                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
-                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-                  </linearGradient>
-                  <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0" stop-color="#C93A64" stop-opacity=".20"/>
-                    <stop offset="1" stop-color="#C93A64" stop-opacity="0"/>
-                  </radialGradient>
                 </defs>
 
                 <g class="halo">
@@ -657,73 +648,101 @@
                   </g>
                 </g>
 
-                <g class="wing">
-                  <g transform="translate(76,102)">
-                    <path d="M0 0C-11-10-11-27 0-37C11-27 11-10 0 0Z" fill="#FFF3F8" stroke="#FFCFDD" stroke-width="1.3" transform="rotate(-74) scale(.9)"/>
-                    <path d="M0 0C-11-10-11-27 0-37C11-27 11-10 0 0Z" fill="url(#wg)" stroke="#FFCFDD" stroke-width="1.3" transform="rotate(-48) scale(1.06)"/>
-                    <path d="M0 0C-11-10-11-27 0-37C11-27 11-10 0 0Z" fill="url(#wg)" stroke="#FFCFDD" stroke-width="1.3" transform="rotate(-22) scale(.9)"/>
-                  </g>
-                </g>
-                <g class="wing r">
-                  <g transform="translate(164,102) scale(-1,1)">
-                    <path d="M0 0C-11-10-11-27 0-37C11-27 11-10 0 0Z" fill="#FFF3F8" stroke="#FFCFDD" stroke-width="1.3" transform="rotate(-74) scale(.9)"/>
-                    <path d="M0 0C-11-10-11-27 0-37C11-27 11-10 0 0Z" fill="url(#wg)" stroke="#FFCFDD" stroke-width="1.3" transform="rotate(-48) scale(1.06)"/>
-                    <path d="M0 0C-11-10-11-27 0-37C11-27 11-10 0 0Z" fill="url(#wg)" stroke="#FFCFDD" stroke-width="1.3" transform="rotate(-22) scale(.9)"/>
-                  </g>
+                <!-- soft hearts floating around the pair -->
+                <g>
+                  <g transform="translate(52,64) scale(.5)"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#F5B8C9" opacity=".85"/></g>
+                  <g transform="translate(172,52) scale(.44)"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#F0A35E" opacity=".8"/></g>
+                  <g transform="translate(48,124) scale(.4)"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#F5B8C9" opacity=".7"/></g>
+                  <g transform="translate(178,116) scale(.42)"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#DE4A76" opacity=".5"/></g>
+                  <g transform="translate(110,52) scale(.46)"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#E85B82" opacity=".9"/></g>
+                  <g class="spark" transform="translate(64,98) scale(.34)"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#DE4A76" opacity=".65"/></g>
                 </g>
 
-                <!-- a small soft cat, same rose gradient as the old heart -->
-                <path d="M74 88 L70 48 L108 70 Z" fill="url(#hg)"/>
-                <path d="M166 88 L170 48 L132 70 Z" fill="url(#hg)"/>
-                <path d="M82 82 L80 60 L100 73 Z" fill="#FFC2D6"/>
-                <path d="M158 82 L160 60 L140 73 Z" fill="#FFC2D6"/>
+                <!-- cream bear ears -->
+                <circle cx="72" cy="80" r="11" fill="url(#creamfur)"/>
+                <circle cx="72" cy="80" r="5.4" fill="#FFDCCB"/>
+                <circle cx="122" cy="80" r="10" fill="url(#creamfur)"/>
+                <circle cx="122" cy="80" r="5" fill="#FFDCCB"/>
+                <!-- her pink ears -->
+                <circle cx="114" cy="74" r="12" fill="url(#pinkfur)"/>
+                <circle cx="114" cy="74" r="6" fill="#FFD3E1"/>
+                <circle cx="168" cy="76" r="12" fill="url(#pinkfur)"/>
+                <circle cx="168" cy="76" r="6" fill="#FFD3E1"/>
 
-                <ellipse cx="120" cy="112" rx="52" ry="45" fill="url(#hg)"/>
-                <ellipse cx="94" cy="90" rx="14" ry="6" fill="url(#gloss)" transform="rotate(-28 94 90)"/>
+                <!-- bodies -->
+                <ellipse cx="140" cy="146" rx="44" ry="26" fill="url(#pinkfur)"/>
+                <circle cx="140" cy="102" r="33" fill="url(#pinkfur)"/>
+                <ellipse cx="100" cy="148" rx="38" ry="25" fill="url(#creamfur)"/>
+                <circle cx="96" cy="106" r="30" fill="url(#creamfur)"/>
 
-                <ellipse cx="86" cy="126" rx="9.5" ry="5" fill="#FF6E92" opacity=".34"/>
-                <ellipse cx="154" cy="126" rx="9.5" ry="5" fill="#FF6E92" opacity=".34"/>
+                <!-- arms holding each other -->
+                <path d="M120 130c18 2 28 9 30 18" fill="none" stroke="url(#creamfur)" stroke-width="14" stroke-linecap="round"/>
+                <path d="M92 144c-12 2-19 6-21 13" fill="none" stroke="url(#pinkfur)" stroke-width="13" stroke-linecap="round"/>
+
+                <!-- blush -->
+                <ellipse cx="80" cy="120" rx="7" ry="4" fill="#FF6E92" opacity=".26"/>
+                <ellipse cx="112" cy="120" rx="7" ry="4" fill="#FF6E92" opacity=".26"/>
+                <ellipse cx="126" cy="114" rx="7" ry="4" fill="#FF6E92" opacity=".2"/>
+                <ellipse cx="154" cy="114" rx="7" ry="4" fill="#FF6E92" opacity=".2"/>
 
                 <g class="face-default">
                   <g class="eyes">
-                    <ellipse cx="104" cy="108" rx="6.4" ry="8.6" fill="#3A2430"/>
-                    <ellipse cx="136" cy="108" rx="6.4" ry="8.6" fill="#3A2430"/>
-                    <circle cx="101.6" cy="104" r="2" fill="#fff"/>
-                    <circle cx="133.6" cy="104" r="2" fill="#fff"/>
+                    <ellipse cx="86" cy="104" rx="3.4" ry="4.4" fill="#3A2430"/>
+                    <ellipse cx="106" cy="104" rx="3.4" ry="4.4" fill="#3A2430"/>
+                    <circle cx="84.7" cy="102" r="1.1" fill="#fff"/>
+                    <circle cx="104.7" cy="102" r="1.1" fill="#fff"/>
                   </g>
-                  <path d="M120 116l4.8 3.6h-9.6z" fill="#C13A63"/>
-                  <path d="M120 121v3.6" stroke="#3A2430" stroke-width="2.4" stroke-linecap="round"/>
-                  <path d="M113.4 129.4c2.2 3.4 5.6 3.4 7 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
-                  <path d="M126.6 129.4c1.4 3.4 4.8 3.4 7 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <ellipse cx="96" cy="119" rx="14" ry="10.5" fill="#FFFDFB"/>
+                  <path d="M96 114.6l3.4 2.6h-6.8z" fill="#B9846B"/>
+                  <path d="M96 119.6v2.4" stroke="#7A5347" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M91.6 125c1.4 2.6 3.8 2.6 4.8 0" fill="none" stroke="#7A5347" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M99.6 125c1 2.6 3.4 2.6 4.8 0" fill="none" stroke="#7A5347" stroke-width="1.9" stroke-linecap="round"/>
+
+                  <g class="eyes">
+                    <ellipse cx="130" cy="102" rx="3.4" ry="4.4" fill="#3A2430"/>
+                    <ellipse cx="150" cy="102" rx="3.4" ry="4.4" fill="#3A2430"/>
+                    <circle cx="128.7" cy="100" r="1.1" fill="#fff"/>
+                    <circle cx="148.7" cy="100" r="1.1" fill="#fff"/>
+                  </g>
+                  <ellipse cx="140" cy="117" rx="13.5" ry="10" fill="#FFEAF2"/>
+                  <path d="M140 112.8l3.3 2.5h-6.6z" fill="#B2486C"/>
+                  <path d="M140 117.6v2.3" stroke="#8C3E5A" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M135.8 122.8c1.3 2.5 3.6 2.5 4.6 0" fill="none" stroke="#8C3E5A" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M143.6 122.8c1 2.5 3.3 2.5 4.6 0" fill="none" stroke="#8C3E5A" stroke-width="1.9" stroke-linecap="round"/>
                 </g>
 
                 <g class="sad-face">
-                  <path d="M96 103c3 7 11 7 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M130 103c3 7 11 7 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M120 118l4.2 3.2h-8.4z" fill="#C13A63"/>
-                  <path d="M112 134c2.4-4.6 6.4-4.6 8 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
-                  <path d="M128 134c1.6-4.6 5.6-4.6 8 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
-                  <path d="M98 116c-1.4 3.4-.6 6 1.6 7.4 1.6-1.8 2-4.6.8-7.2z" fill="#9BD3F0" opacity=".9"/>
+                  <path d="M81 102c2.6 5.6 8.4 5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M101 102c2.6 5.6 8.4 5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <ellipse cx="96" cy="119" rx="13" ry="9.6" fill="#FFFDFB"/>
+                  <path d="M96 114.8l3.2 2.5h-6.4z" fill="#B9846B"/>
+                  <path d="M90.5 126.4c2.2-3.6 6-3.6 8 0" fill="none" stroke="#7A5347" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M99.5 126.4c2-3.6 5.8-3.6 8 0" fill="none" stroke="#7A5347" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M79.6 110c-1.2 3-.4 5.4 1.6 6.6 1.4-1.6 1.8-4.2.7-6.5z" fill="#9BD3F0" opacity=".9"/>
+
+                  <path d="M125 100c2.6 5.6 8.4 5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M145 100c2.6 5.6 8.4 5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.6" stroke-linecap="round"/>
+                  <ellipse cx="140" cy="117" rx="12.6" ry="9.2" fill="#FFEAF2"/>
+                  <path d="M140 113l3.1 2.4h-6.2z" fill="#B2486C"/>
+                  <path d="M134.7 124c2.1-3.4 5.8-3.4 7.7 0" fill="none" stroke="#8C3E5A" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M143.2 124c1.9-3.4 5.6-3.4 7.7 0" fill="none" stroke="#8C3E5A" stroke-width="2.1" stroke-linecap="round"/>
                 </g>
 
                 <g class="happy-face">
-                  <path d="M96 111c3-8 11-8 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M130 111c3-8 11-8 14 0" fill="none" stroke="#3A2430" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M120 116l4.2 3.2h-8.4z" fill="#C13A63"/>
-                  <path d="M111 124c2 8 16 8 18 0-3 2.6-15 2.6-18 0z" fill="#C13A63"/>
-                  <path d="M117 130c1.6 4.6 4.4 4.6 6 0z" fill="#FF8FAE"/>
-                </g>
+                  <path d="M81 108c2.6-5.6 8.4-5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M101 108c2.6-5.6 8.4-5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.8" stroke-linecap="round"/>
+                  <ellipse cx="96" cy="119" rx="13" ry="9.6" fill="#FFFDFB"/>
+                  <path d="M96 114.8l3.2 2.5h-6.4z" fill="#B9846B"/>
+                  <path d="M90 123c1.6 5.4 10.4 5.4 12 0-2 2-10 2-12 0z" fill="#7A5347"/>
+                  <path d="M93.6 127.6c1.2 3.2 3.6 3.2 4.8 0z" fill="#FF8FAE"/>
 
-                <g stroke="#FFFFFF" stroke-opacity=".62" stroke-width="2.1" stroke-linecap="round">
-                  <path d="M96 124 L70 117"/>
-                  <path d="M96 133 L70 133"/>
-                  <path d="M144 124 L170 117"/>
-                  <path d="M144 133 L170 133"/>
+                  <path d="M125 106c2.6-5.6 8.4-5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M145 106c2.6-5.6 8.4-5.6 11 0" fill="none" stroke="#3A2430" stroke-width="2.8" stroke-linecap="round"/>
+                  <ellipse cx="140" cy="117" rx="12.6" ry="9.2" fill="#FFEAF2"/>
+                  <path d="M140 113l3.1 2.4h-6.2z" fill="#B2486C"/>
+                  <path d="M134.4 121c1.5 5 9.6 5 11.2 0-1.9 1.9-9.3 1.9-11.2 0z" fill="#8C3E5A"/>
+                  <path d="M137.8 125.4c1.1 3 3.3 3 4.4 0z" fill="#FF8FAE"/>
                 </g>
-
-                <path class="spark" d="M196 62l2.8 6.9 6.9 2.8-6.9 2.8-2.8 6.9-2.8-6.9-6.9-2.8 6.9-2.8z" fill="#F0A35E"/>
-                <path class="spark b" d="M44 56l2.1 5.2 5.2 2.1-5.2 2.1-2.1 5.2-2.1-5.2-5.2-2.1 5.2-2.1z" fill="#F0A35E"/>
-                <path class="spark c" d="M186 138l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z" fill="#F5B8C9"/>
               </svg>
               </div>
             </div>
