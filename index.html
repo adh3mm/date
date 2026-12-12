@@ -970,9 +970,11 @@
       var r0 = yesBtn.getBoundingClientRect();
       yesBase = { w: r0.width, h: r0.height };
     }
-    var room = Math.max(120, row.clientWidth - 8);
-    var maxScale = Math.min(2.2, room / yesBase.w);
-    yesScale = Math.min(maxScale, yesScale * 1.18);
+    if (!base) baseRect();
+    var gap = 11, breathing = 18;
+    var avail = row.clientWidth - (base ? base.w : 0) - gap - breathing;
+    var cap = Math.min(1.8, Math.max(1, avail / yesBase.w));
+    yesScale = Math.min(cap, yesScale + 0.16);
     yesBtn.style.transform = 'scale(' + yesScale.toFixed(3) + ')';
     var pad = Math.max(0, yesBase.h * (yesScale - 1) / 2);
     row.style.paddingTop = pad.toFixed(1) + 'px';
