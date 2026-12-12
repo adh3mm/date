@@ -865,7 +865,7 @@
   var FOODS = [
     ['Koshary','🍛'],['Kebda & Sogok','🌭'],['Sushi','🍣'],
     ['Burger','🍔'],['Shawarma','🌯'],['Mashawi','🍖'],
-    ['I\'ll cook','😍']
+    ['I\'ll cook for you','😍']
   ];
   var dayVal = '', timeVal = '', chosenFood = '', planText = '', placeVal = '';
 
@@ -1286,8 +1286,8 @@
     document.getElementById('sumWhen').textContent = when;
     document.getElementById('sumPlace').textContent = placeVal || '—';
     document.getElementById('sumFood').textContent = food;
-    var foodLine = chosenFood === 'I\'ll cook'
-      ? 'and you\'re cooking for me ' + chosenEmoji
+    var foodLine = chosenFood === 'I\'ll cook for you'
+      ? 'and I\'m cooking for you ' + chosenEmoji
       : 'and we\'re getting ' + food;
     planText = 'So it\'s official 🥰\n' + when + '\n' +
                (placeVal ? 'at ' + placeVal + '\n' : '') +
@@ -1389,7 +1389,7 @@
     document.getElementById('shareFood').textContent = food;
     document.getElementById('shareNote').textContent = when + '\n' +
       (p ? 'at ' + p + '\n' : '') +
-      (f === 'I\'ll cook' ? 'and she\'s cooking for you' : 'and you\'re getting ' + food) + '\nsee you then x';
+      (f === 'I\'ll cook for you' ? 'and she\'s cooking for you' : 'and you\'re getting ' + food) + '\nsee you then x';
 
     var steps = document.querySelectorAll('.step');
     for (var s = 0; s < steps.length; s++) steps[s].classList.remove('on');
