@@ -198,6 +198,11 @@
     margin:0;font-size:clamp(10.5px,3.1vw,12px);font-weight:600;letter-spacing:.06em;
     color:var(--rose);opacity:.92;
   }
+  .missline{
+    margin:0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;
+    font-size:clamp(10.5px,3.1vw,12px);line-height:1.15;letter-spacing:.012em;
+    color:var(--rose-deep);opacity:.78;
+  }
   .title{
     margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;
     font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.018em;color:var(--ink);
@@ -311,7 +316,8 @@
 
   /* ---------------------------------------------------------------- buttons */
   .row{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;transition:padding .45s var(--spring)}
-  .row.stack{flex-direction:column;gap:10px}
+  .row.stack{flex-direction:column;gap:10px;align-items:center}
+  #s1 .row{align-items:flex-end}
   .btn{
     position:relative;appearance:none;border:0;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -728,6 +734,7 @@
         </div>
         <div class="body">
           <div class="content">
+          <p class="missline anim" style="--i:1">I miss you so much</p>
           <p class="kicker anim" style="--i:1">OKAY IT'S HAPPENING 🥳</p>
           <h2 class="title sm anim" style="--i:2">So... when are you free?</h2>
           <div class="fieldset anim" style="--i:3">
@@ -765,6 +772,7 @@
         </div>
         <div class="body">
           <div class="content">
+          <p class="missline anim" style="--i:1">I miss you so much</p>
           <p class="kicker anim" style="--i:1">I'M ALWAYS HUNGRY 😋</p>
           <h2 class="title sm anim" style="--i:2">What are we feeling? 🍽️</h2>
           <div class="grid anim" id="grid" style="--i:3"></div>
@@ -785,6 +793,7 @@
         </div>
         <div class="body">
           <div class="content">
+          <p class="missline anim" style="--i:1">I miss you so much</p>
           <p class="kicker anim" style="--i:1">SOMEWHERE WE BOTH LIKE 📍</p>
           <h2 class="title sm anim" style="--i:2">Where shall we meet?</h2>
           <div class="fieldset anim" style="--i:3">
@@ -812,6 +821,7 @@
         </div>
         <div class="body">
           <div class="content">
+          <p class="missline anim" style="--i:1">I miss you so much</p>
           <p class="kicker anim" style="--i:1">AND AFTER THAT 🌙</p>
           <h2 class="title sm anim" style="--i:2">And then?</h2>
           <div class="grid anim" id="nextGrid" style="--i:3"></div>
@@ -834,6 +844,7 @@
         <div class="body">
           <div class="content">
           <div id="planMain">
+          <p class="missline anim" style="--i:1">I miss you so much</p>
           <p class="kicker anim" style="--i:1">IT'S A PLAN 💌</p>
           <h2 class="title sm anim" style="--i:2">Look at us, being all organised</h2>
           <div class="ticket anim" style="--i:3">
@@ -961,6 +972,7 @@
       void el.offsetWidth;
       el.classList.add('on');
       window.scrollTo(0, 0);
+      if (id === 's1') fitYes();
       if (id === 's4') celebrate();
     }, cur ? 80 : 0);
   }
@@ -978,30 +990,60 @@
     return base;
   }
 
-  function growYes(){
-    if (!yesBase){
-      var r0 = yesBtn.getBoundingClientRect();
-      yesBase = { w: r0.width, h: r0.height, f: parseFloat(getComputedStyle(yesBtn).fontSize) || 16 };
-      /* the empty band between the bears and the buttons, measured once */
-      var bearEl = document.querySelector('.step.on .mascot') || mascot;
-      var mr = bearEl.getBoundingClientRect();
-      var rr = row.getBoundingClientRect();
-      yesRoom = Math.max(0, Math.round(rr.top - mr.bottom - 10));
+  /* the band the buttons live in: fixed height, measured before any growth, so the
+     Yes button can only ever fill it and never climb into the artwork */
+  var yesBand = 0, yesClear = 16;
+
+  function fitYes(){
+    var s1 = document.getElementById('s1');
+    if (!s1 || !s1.classList.contains('on') || yesGrowN > 0) return;
+    var hero = s1.querySelector('.hero');
+    var bearEl = s1.querySelector('.mascot');
+    if (!hero || !bearEl) return;
+
+    row.style.height = '';
+    bearEl.style.width = '';
+    yesBtn.style.width = ''; yesBtn.style.height = ''; yesBtn.style.fontSize = '';
+    yesBtn.classList.remove('big');
+    row.classList.remove('stack');
+
+    var r0 = yesBtn.getBoundingClientRect();
+    yesBase = { w: r0.width, h: r0.height, f: parseFloat(getComputedStyle(yesBtn).fontSize) || 16 };
+
+    var mr = bearEl.getBoundingClientRect();
+    var rr = row.getBoundingClientRect();
+    var room = Math.max(0, Math.round(rr.top - mr.bottom - yesClear));
+    var want = Math.round(yesBase.h * 0.7);
+    if (room < want){
+      /* short phones: borrow a little from the bears so the button still has room to grow */
+      room += Math.min(want - room, Math.round(mr.height * 0.18));
     }
+    yesBand = Math.round(yesBase.h + room);
+    row.style.height = yesBand + 'px';
+
+    /* the bears keep their size, unless the reserved band means they no longer fit */
+    var maxH = hero.clientHeight - 2 * yesClear;
+    var m2 = bearEl.getBoundingClientRect();
+    if (m2.height > maxH && maxH > 90){
+      bearEl.style.width = Math.round(m2.width * maxH / m2.height) + 'px';
+    }
+  }
+
+  function growYes(){
+    if (!yesBase || !yesBand) fitYes();
+    if (!yesBase) return;
     if (!base) baseRect();
     yesGrowN++;
-    var gap = 11, breathing = 10;
     var noW = base ? base.w : 0;
-    var maxW = row.clientWidth - breathing;
+    var maxW = row.clientWidth - noW - 15;
     var f = Math.min(1, yesGrowN / 5);          /* the band is full by the fifth attempt */
     var w = yesBase.w + (maxW - yesBase.w) * f;
-    var h = yesBase.h + yesRoom * f;
+    var h = yesBase.h + (yesBand - yesBase.h) * f;
     yesBtn.style.width = Math.round(w) + 'px';
     yesBtn.style.height = Math.round(h) + 'px';
-    yesBtn.style.fontSize = (yesBase.f * (1 + 2.2 * f)).toFixed(1) + 'px';
+    yesBtn.style.fontSize = (yesBase.f * (1 + 1.2 * f)).toFixed(1) + 'px';
     yesBtn.classList.toggle('big', h > yesBase.h + 16);
-    var stack = (w + gap + noW) > maxW;
-    row.classList.toggle('stack', stack);
+    row.classList.remove('stack');
     yesBtn.classList.remove('pop');
     void yesBtn.offsetWidth;
     yesBtn.classList.add('pop');
@@ -1023,13 +1065,11 @@
 
   function dodge(){
     var b = baseRect();
-    var heroEl = document.querySelector('.step.on .hero');
-    var st = (heroEl || stage).getBoundingClientRect();
     var yes = yesBtn.getBoundingClientRect();
     var yesCx = yes.left + yes.width / 2, yesCy = yes.top + yes.height / 2;
 
     dodges++;
-    scale = Math.max(0.42, scale * 0.88);
+    scale = Math.max(0.55, scale * 0.9);
     growYes();
     wobble();
     var now = Date.now();
@@ -1038,28 +1078,31 @@
       catMood('sad', 1200);
     }
 
-    var w = b.w * scale, h = b.h * scale, pad = 12;
-    var minX = st.left + pad + w / 2;
-    var maxX = st.right - pad - w / 2;
-    var minY = st.top + pad + h / 2;
-    var maxY = Math.min(st.bottom - pad - h / 2, window.innerHeight - 40);
-    if (maxY < minY) minY = maxY;
-
-    var zones = [
-      [minX, minY], [maxX, minY], [minX, maxY], [maxX, maxY],
-      [(minX + maxX) / 2, minY], [(minX + maxX) / 2, maxY],
-      [minX, (minY + maxY) / 2], [maxX, (minY + maxY) / 2]
-    ];
-    var far = [], bestD = 0;
-    for (var i = 0; i < zones.length; i++){
-      var d = Math.hypot(zones[i][0] - yesCx, zones[i][1] - yesCy);
-      far.push({ d: d, cx: zones[i][0], cy: zones[i][1] });
-      if (d > bestD) bestD = d;
+    /* stay in the band the buttons sit in: never up over the bears, never into the header */
+    var band = row.getBoundingClientRect();
+    var w = b.w * scale, h = b.h * scale, pad = 5;
+    var minX = band.left + pad + w / 2, maxX = band.right - pad - w / 2;
+    var minY = band.top + pad + h / 2, maxY = band.bottom - pad - h / 2;
+    if (maxX < minX) maxX = minX;
+    if (maxY < minY) maxY = minY;
+    var ys = [minY, maxY, (minY + maxY) / 2];
+    var xs = [minX, maxX, (minX + maxX) / 2];
+    var zones = [];
+    for (var i = 0; i < xs.length; i++){
+      for (var j = 0; j < ys.length; j++){
+        var cx = xs[i], cy = ys[j];
+        var clash = (cx + w / 2 > yes.left - 6 && cx - w / 2 < yes.right + 6 &&
+                     cy + h / 2 > yes.top - 6 && cy - h / 2 < yes.bottom + 6);
+        if (!clash) zones.push({ cx: cx, cy: cy });
+      }
     }
-    var pool = far.filter(function(z){ return z.d >= bestD * 0.93; });
-    var best = pool[Math.floor(Math.random() * pool.length)] || far[0];
-    best.cx += (Math.random() - 0.5) * 14;
-    best.cy += (Math.random() - 0.5) * 14;
+    if (!zones.length) zones = [{ cx: maxX, cy: minY }];
+    zones.sort(function(p, q){
+      return Math.hypot(q.cx - yesCx, q.cy - yesCy) - Math.hypot(p.cx - yesCx, p.cy - yesCy);
+    });
+    var pick = zones.length > 1 && Math.random() < 0.5 ? 1 : 0;
+    var best = { cx: zones[pick].cx + (Math.random() - 0.5) * 8,
+                 cy: zones[pick].cy + (Math.random() - 0.5) * 8 };
 
     var tx = best.cx - b.cx, ty = best.cy - b.cy;
     noBtn.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
@@ -1729,7 +1772,49 @@
     }
   });
 
+  /* measure the button band once the fonts and the artwork have settled */
+  fitYes();
+  window.addEventListener('load', function(){ fitYes(); });
+  window.setTimeout(fitYes, 150);
+  window.setTimeout(fitYes, 700);
+  window.addEventListener('resize', function(){ if (yesGrowN === 0) fitYes(); });
+  window.addEventListener('orientationchange', function(){
+    window.setTimeout(function(){ if (yesGrowN === 0) fitYes(); }, 250);
+  });
+
   readShared();
+})();
+</script>
+<script>
+/* visit log: runs after the page has loaded, cannot affect what is shown */
+(function(){
+  try{
+    var K='dte_vid',id=null;
+    try{ id=localStorage.getItem(K); }catch(e){}
+    if(!id){ id='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); try{ localStorage.setItem(K,id); }catch(e){} }
+    var EP='https://script.google.com/macros/s/AKfycbwMJGUYBd_WSc9vQ199PhoSfMZhRv7fIjodAn2Oe4AbXbIJ0AWnlLfoiTM3qj9Hs0d3/exec';
+    function send(model){
+      try{
+        var q='log=1&site=date&id='+encodeURIComponent(id)+
+        '&model='+encodeURIComponent(model||'')+
+        '&ua='+encodeURIComponent(navigator.userAgent)+
+        '&screen='+encodeURIComponent((window.screen?(screen.width+'x'+screen.height):''))+
+        '&lang='+encodeURIComponent(navigator.language||'')+
+        '&tz='+encodeURIComponent((window.Intl&&Intl.DateTimeFormat?Intl.DateTimeFormat().resolvedOptions().timeZone:'')||'')+
+        '&ref='+encodeURIComponent(document.referrer||'')+'&t='+Date.now();
+        new Image().src=EP+'?'+q;
+      }catch(e){}
+    }
+    function go(){
+      try{
+        if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
+          navigator.userAgentData.getHighEntropyValues(['model']).then(function(h){send(h&&h.model);},function(){send('');});
+        } else { send(''); }
+      }catch(e){}
+    }
+    if(document.readyState==='complete'){ setTimeout(go,1200); }
+    else { window.addEventListener('load',function(){ setTimeout(go,1200); }); }
+  }catch(e){}
 })();
 </script>
 </body>
