@@ -860,8 +860,8 @@
   var cheer   = document.getElementById('cheer');
 
   var FOODS = [
-    ['Pizza','🍕'],['Sushi','🍣'],['Burgers','🍔'],
-    ['Pasta','🍝'],['Tacos','🌮'],['Ramen','🍜'],
+    ['Koshary','🍛'],['Kebda','🥩'],['Shawarma','🌯'],
+    ['Mashawi','🍖'],['Burger','🍔'],
     ['I\'ll cook','🥘']
   ];
   var dayVal = '', timeVal = '', chosenFood = '', planText = '', placeVal = '';
@@ -1242,7 +1242,8 @@
   FOODS.forEach(function(f, idx){
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'food' + (idx === FOODS.length - 1 ? ' wide' : '');
+    var loneLast = idx === FOODS.length - 2 && (FOODS.length - 1) % 2 === 1;
+    b.className = 'food' + ((idx === FOODS.length - 1 || loneLast) ? ' wide' : '');
     b.dataset.food = f[0];
     b.setAttribute('aria-pressed', 'false');
     b.innerHTML = '<span class="ico">' + f[1] + '</span><b>' + f[0] + '</b><span class="tick">✓</span>';
