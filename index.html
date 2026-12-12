@@ -970,7 +970,7 @@
   function growYes(){
     if (!yesBase){
       var r0 = yesBtn.getBoundingClientRect();
-      yesBase = { w: r0.width, h: r0.height };
+      yesBase = { w: r0.width, h: r0.height, f: parseFloat(getComputedStyle(yesBtn).fontSize) || 16 };
       /* the empty band between the bears and the buttons, measured once */
       var bearEl = document.querySelector('.step.on .mascot') || mascot;
       var mr = bearEl.getBoundingClientRect();
@@ -987,6 +987,7 @@
     var h = yesBase.h + yesRoom * f;
     yesBtn.style.width = Math.round(w) + 'px';
     yesBtn.style.height = Math.round(h) + 'px';
+    yesBtn.style.fontSize = (yesBase.f * (1 + 0.85 * f)).toFixed(1) + 'px';
     yesBtn.classList.toggle('big', h > yesBase.h + 16);
     var stack = (w + gap + noW) > maxW;
     row.classList.toggle('stack', stack);
