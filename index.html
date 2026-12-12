@@ -199,6 +199,18 @@
   .sub{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--body);max-width:30ch}
   .hint{margin:0;font-size:var(--fs-tiny);font-weight:500;color:var(--muted);letter-spacing:.01em}
 
+  /* ---------------------------------------------------------------- last beat */
+  #planMain{width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+  #s4 .lastthing{display:none;width:100%;flex-direction:column;align-items:center;gap:10px}
+  #s4.prank #planMain{display:none}
+  #s4.prank .lastthing{display:flex;animation:lastIn .8s var(--ease) both}
+  @keyframes lastIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+  .lastthing .mascot{width:clamp(140px,42vw,172px);margin:2px auto 0}
+  .lastthing .mascot .bears{animation:bearIn .9s var(--spring) both, sadSway 5.6s ease-in-out 1s infinite}
+  @keyframes sadSway{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(3px) rotate(.7deg)}}
+  .lastthing .mascot.sad .tear{animation:tearDrop 2.8s ease-in 1.1s infinite}
+  .lastthing .upset{margin:0;font-size:clamp(18px,5.2vw,21px);font-weight:800;color:var(--rose-deep);letter-spacing:.01em}
+
   /* ---------------------------------------------------------------- mascot */
   .mascot{
     position:relative;width:clamp(230px,70vw,290px);
@@ -807,6 +819,7 @@
         </div>
         <div class="body">
           <div class="content">
+          <div id="planMain">
           <p class="kicker anim" style="--i:1">IT'S A PLAN 💌</p>
           <h2 class="title sm anim" style="--i:2">Look at us, being all organised</h2>
           <div class="ticket anim" style="--i:3">
@@ -816,6 +829,15 @@
             <div class="srow"><span class="slabel">NEXT</span><span class="sval" id="sumNext">—</span></div>
             <div class="perf" aria-hidden="true"></div>
             <p class="tnote" id="planText"></p>
+          </div>
+          </div>
+          <div class="lastthing" id="lastThing" aria-hidden="true">
+            <p class="kicker">AND ONE LAST THING...</p>
+            <div class="mascot sad" id="mascotSad">
+              <img class="bears" id="sadBears" alt="two little bears, looking sad" width="700" height="698" draggable="false">
+              <span class="tear" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3.6 5.4 6 8.2 6 11.2a6 6 0 0 1-12 0C6 11.2 8.4 8.4 12 3z" fill="#9EC7E8"/></svg></span>
+            </div>
+            <p class="upset">I'm upset with you 😤</p>
           </div>
           </div>
           <div class="foot">
@@ -890,9 +912,9 @@
     ['I\'ll cook for you','😍']
   ];
   var AFTERS = [
-    ['Cinema','🎬','the cinema'],['Amusement park','🎢','the amusement park'],
-    ['Sky Egypt','🎡','Sky Egypt'],['Picnic','🧺','a picnic'],['Walk','🚶','a walk'],
-    ['Coffee','☕','a coffee'],['Dessert','🍰','a dessert']
+    ['Cinema','🎬','the cinema'],['Amusement park','🎡','the amusement park'],
+    ['Sky Egypt','❄️','Sky Egypt'],['Picnic','🧺','a picnic'],['Walk','🚶','a walk'],
+    ['Coffee','☕','a coffee']
   ];
   var dayVal = '', timeVal = '', chosenFood = '', planText = '', placeVal = '';
   var chosenAfter = '', afterEmoji = '', afterPhrase = '';
@@ -1361,6 +1383,22 @@
     var wa = document.getElementById('waSend');
     if (wa) wa.href = waLink(planText);
     show('s4');
+    window.setTimeout(function(){
+      var s4 = document.getElementById('s4');
+      if (s4 && s4.classList.contains('on')) startPrank();
+    }, 6400);
+  }
+
+  var prankDone = false;
+  function startPrank(){
+    if (prankDone) return;
+    prankDone = true;
+    var sad = document.getElementById('sadBears');
+    var src = document.querySelector('#mascot .bears');
+    if (sad && src && !sad.getAttribute('src')) sad.src = src.src;
+    var lt = document.getElementById('lastThing');
+    if (lt) lt.setAttribute('aria-hidden', 'false');
+    document.getElementById('s4').classList.add('prank');
   }
 
   toPlan.addEventListener('click', function(){ buildPlan(); });
