@@ -302,6 +302,7 @@
 
   /* ---------------------------------------------------------------- buttons */
   .row{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;transition:padding .45s var(--spring)}
+  .row.stack{flex-direction:column;gap:10px}
   .btn{
     position:relative;appearance:none;border:0;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -971,10 +972,12 @@
       yesBase = { w: r0.width, h: r0.height };
     }
     if (!base) baseRect();
-    var gap = 11, breathing = 18;
-    var avail = row.clientWidth - (base ? base.w : 0) - gap - breathing;
-    var cap = Math.min(1.8, Math.max(1, avail / yesBase.w));
-    yesScale = Math.min(cap, yesScale + 0.16);
+    var gap = 11, breathing = 10;
+    var noW = base ? base.w : 0;
+    var cap = Math.min(2.8, (row.clientWidth - breathing) / yesBase.w);
+    yesScale = Math.min(cap, yesScale + 0.22);
+    var stack = (yesBase.w * yesScale + gap + noW) > (row.clientWidth - breathing);
+    row.classList.toggle('stack', stack);
     yesBtn.style.transform = 'scale(' + yesScale.toFixed(3) + ')';
     var pad = Math.max(0, yesBase.h * (yesScale - 1) / 2);
     row.style.paddingTop = pad.toFixed(1) + 'px';
