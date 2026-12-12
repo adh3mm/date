@@ -320,7 +320,8 @@
   }
   .btn:focus-visible{outline:none;box-shadow:var(--sh-btn),var(--ring)}
   .btn:active{transform:translateY(1px) scale(.972)}
-  .btn.yes{transform-origin:50% 50%;will-change:transform}
+  .btn.yes{transform-origin:50% 50%;will-change:transform;transition:transform .3s var(--spring),box-shadow .25s ease,filter .2s ease,width .42s var(--spring),height .42s var(--spring),border-radius .3s ease}
+  .btn.yes.big{border-radius:30px}
   .btn.yes.pop{animation:pop .46s var(--spring)}
   @keyframes pop{0%{scale:1}42%{scale:1.07}100%{scale:1}}
   .btn.no{
@@ -954,7 +955,7 @@
   }
 
   /* ---------- the No button never gets caught, the Yes button keeps growing ---------- */
-  var scale = 1, dodges = 0, base = null, yesScale = 1, yesBase = null;
+  var scale = 1, dodges = 0, base = null, yesBase = null, yesRoom = 0, yesGrowN = 0;
 
   function baseRect(){
     var prev = noBtn.style.transition;
@@ -970,18 +971,25 @@
     if (!yesBase){
       var r0 = yesBtn.getBoundingClientRect();
       yesBase = { w: r0.width, h: r0.height };
+      /* the empty band between the bears and the buttons, measured once */
+      var bearEl = document.querySelector('.step.on .mascot') || mascot;
+      var mr = bearEl.getBoundingClientRect();
+      var rr = row.getBoundingClientRect();
+      yesRoom = Math.max(0, Math.round(rr.top - mr.bottom - 10));
     }
     if (!base) baseRect();
+    yesGrowN++;
     var gap = 11, breathing = 10;
     var noW = base ? base.w : 0;
-    var cap = Math.min(2.8, (row.clientWidth - breathing) / yesBase.w);
-    yesScale = Math.min(cap, yesScale + 0.22);
-    var stack = (yesBase.w * yesScale + gap + noW) > (row.clientWidth - breathing);
+    var maxW = row.clientWidth - breathing;
+    var f = Math.min(1, yesGrowN / 5);          /* the band is full by the fifth attempt */
+    var w = yesBase.w + (maxW - yesBase.w) * f;
+    var h = yesBase.h + yesRoom * f;
+    yesBtn.style.width = Math.round(w) + 'px';
+    yesBtn.style.height = Math.round(h) + 'px';
+    yesBtn.classList.toggle('big', h > yesBase.h + 16);
+    var stack = (w + gap + noW) > maxW;
     row.classList.toggle('stack', stack);
-    yesBtn.style.transform = 'scale(' + yesScale.toFixed(3) + ')';
-    var pad = Math.max(0, yesBase.h * (yesScale - 1) / 2);
-    row.style.paddingTop = pad.toFixed(1) + 'px';
-    row.style.paddingBottom = pad.toFixed(1) + 'px';
     yesBtn.classList.remove('pop');
     void yesBtn.offsetWidth;
     yesBtn.classList.add('pop');
