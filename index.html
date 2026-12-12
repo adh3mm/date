@@ -659,8 +659,8 @@
     <section class="step on" id="s1">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-          <span class="stepno">1 / 5</span>
+          <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="stepno">1 / 6</span>
         </div>
         <div class="body">
           <div class="content">
@@ -697,8 +697,8 @@
     <section class="step" id="s2">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div>
-          <span class="stepno">2 / 5</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <span class="stepno">2 / 6</span>
         </div>
         <div class="body">
           <div class="content">
@@ -734,8 +734,8 @@
     <section class="step" id="s3">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></div>
-          <span class="stepno">3 / 5</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <span class="stepno">3 / 6</span>
         </div>
         <div class="body">
           <div class="content">
@@ -754,8 +754,8 @@
     <section class="step" id="sPlace">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i></div>
-          <span class="stepno">4 / 5</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></div>
+          <span class="stepno">4 / 6</span>
         </div>
         <div class="body">
           <div class="content">
@@ -771,19 +771,39 @@
           </div>
           </div>
           <div class="foot">
-            <button class="btn wide anim" id="toPlan" style="--i:5" type="button" disabled><span class="lbl">Lock it in</span><span class="arr">→</span></button>
+            <button class="btn wide anim" id="toNext" style="--i:5" type="button" disabled><span class="lbl">Next</span><span class="arr">→</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 · the plan -->
+    <!-- 5 · and then? -->
+    <section class="step" id="sNext">
+      <div class="card">
+        <div class="topbar anim" style="--i:0">
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i></div>
+          <span class="stepno">5 / 6</span>
+        </div>
+        <div class="body">
+          <div class="content">
+          <p class="kicker anim" style="--i:1">AND AFTER THAT 🌙</p>
+          <h2 class="title sm anim" style="--i:2">And then?</h2>
+          <div class="grid anim" id="nextGrid" style="--i:3"></div>
+          </div>
+          <div class="foot">
+            <button class="btn wide anim" id="toPlan" style="--i:4" type="button" disabled><span class="lbl">Lock it in</span><span class="arr">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · the plan -->
     <section class="step" id="s4">
       <div class="card">
         <div class="cheer" id="cheer" aria-hidden="true"></div>
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div>
-          <span class="stepno">5 / 5</span>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div>
+          <span class="stepno">6 / 6</span>
         </div>
         <div class="body">
           <div class="content">
@@ -793,6 +813,7 @@
             <div class="srow"><span class="slabel">WHEN</span><span class="sval" id="sumWhen">—</span></div>
             <div class="srow"><span class="slabel">PLACE</span><span class="sval" id="sumPlace">—</span></div>
             <div class="srow"><span class="slabel">FOOD</span><span class="sval" id="sumFood">—</span></div>
+            <div class="srow"><span class="slabel">NEXT</span><span class="sval" id="sumNext">—</span></div>
             <div class="perf" aria-hidden="true"></div>
             <p class="tnote" id="planText"></p>
           </div>
@@ -809,7 +830,7 @@
     <section class="step" id="sShare">
       <div class="card">
         <div class="topbar anim" style="--i:0">
-          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+          <div class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
           <span class="stepno">HER PLAN</span>
         </div>
         <div class="body">
@@ -820,6 +841,7 @@
               <div class="srow"><span class="slabel">WHEN</span><span class="sval" id="shareWhen">&mdash;</span></div>
               <div class="srow"><span class="slabel">PLACE</span><span class="sval" id="sharePlace">&mdash;</span></div>
               <div class="srow"><span class="slabel">FOOD</span><span class="sval" id="shareFood">&mdash;</span></div>
+              <div class="srow"><span class="slabel">NEXT</span><span class="sval" id="shareNext">&mdash;</span></div>
               <div class="perf" aria-hidden="true"></div>
               <p class="tnote" id="shareNote"></p>
             </div>
@@ -867,7 +889,12 @@
     ['Burger','🍔'],['Shawarma','🌯'],['Mashawi','🍖'],
     ['I\'ll cook for you','😍']
   ];
+  var AFTERS = [
+    ['Movie','🎬','a movie'],['Walk','🚶','a walk'],['Coffee','☕','a coffee'],
+    ['Dessert','🍰','a dessert'],['Surprise me','✨','a surprise']
+  ];
   var dayVal = '', timeVal = '', chosenFood = '', planText = '', placeVal = '';
+  var chosenAfter = '', afterEmoji = '', afterPhrase = '';
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function isoOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -1271,13 +1298,44 @@
 
   /* ---------- where they meet ---------- */
   var placeInput = document.getElementById('placeInput');
-  var toPlan = document.getElementById('toPlan');
+  var toNext = document.getElementById('toNext');
   var placeEcho = document.getElementById('placeEcho');
 
   placeInput.addEventListener('input', function(){
     placeVal = placeInput.value.replace(/\s+/g, ' ').trim();
-    toPlan.disabled = !placeVal;
+    toNext.disabled = !placeVal;
     placeEcho.textContent = placeVal ? 'we\'ll be at ' + placeVal : '';
+  });
+
+  toNext.addEventListener('click', function(){ show('sNext'); });
+
+  /* ---------- and then? ---------- */
+  var nextGrid = document.getElementById('nextGrid');
+  var toPlan = document.getElementById('toPlan');
+
+  AFTERS.forEach(function(a, idx){
+    var b = document.createElement('button');
+    b.type = 'button';
+    var loneLast = idx === AFTERS.length - 1 && AFTERS.length % 2 === 1;
+    b.className = 'food' + (loneLast ? ' wide' : '');
+    b.dataset.after = a[0];
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="ico">' + a[1] + '</span><b>' + a[0] + '</b><span class="tick">✓</span>';
+    b.addEventListener('click', function(){
+      var all = nextGrid.querySelectorAll('.food');
+      for (var i = 0; i < all.length; i++){
+        all[i].classList.remove('sel');
+        all[i].setAttribute('aria-pressed', 'false');
+      }
+      b.classList.add('sel');
+      b.setAttribute('aria-pressed', 'true');
+      chosenAfter = a[0];
+      afterEmoji = a[1];
+      afterPhrase = a[2];
+      Sound.pick('food');
+      toPlan.disabled = false;
+    });
+    nextGrid.appendChild(b);
   });
 
   function buildPlan(){
@@ -1286,12 +1344,16 @@
     document.getElementById('sumWhen').textContent = when;
     document.getElementById('sumPlace').textContent = placeVal || '—';
     document.getElementById('sumFood').textContent = food;
+    document.getElementById('sumNext').textContent = chosenAfter ? chosenAfter + ' ' + afterEmoji : '—';
     var foodLine = chosenFood === 'I\'ll cook for you'
       ? 'and I\'m cooking for you ' + chosenEmoji
       : 'and we\'re getting ' + food;
+    var afterLine = chosenAfter ? 'and then ' + afterPhrase + ' ' + afterEmoji : '';
     planText = 'So it\'s official 🥰\n' + when + '\n' +
                (placeVal ? 'at ' + placeVal + '\n' : '') +
-               foodLine + '\ncome hungry x';
+               foodLine + '\n' +
+               (afterLine ? afterLine + '\n' : '') +
+               'come hungry x';
     document.getElementById('planText').textContent = planText;
     setCopyLabel('Copy it instead');
     copyBtn.disabled = false;
@@ -1361,7 +1423,8 @@
     var q = '?d=' + encodeURIComponent(dayVal) +
             '&t=' + encodeURIComponent(timeVal) +
             '&f=' + encodeURIComponent(chosenFood) +
-            '&p=' + encodeURIComponent(placeVal);
+            '&p=' + encodeURIComponent(placeVal) +
+            '&n=' + encodeURIComponent(chosenAfter);
     return location.origin + location.pathname + q;
   }
 
@@ -1375,21 +1438,27 @@
     var t = (q.get('t') || '').trim();
     var f = (q.get('f') || '').trim().slice(0, 40);
     var p = (q.get('p') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var n = (q.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 20);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !/^\d{2}:\d{2}$/.test(t) || !f) return;
     var probe = new Date(d + 'T12:00:00');
     if (isNaN(probe.getTime())) return;
 
     var emoji = '';
     for (var i = 0; i < FOODS.length; i++){ if (FOODS[i][0] === f) emoji = FOODS[i][1]; }
+    var nEmoji = '', nPhrase = '';
+    for (var k = 0; k < AFTERS.length; k++){ if (AFTERS[k][0] === n){ nEmoji = AFTERS[k][1]; nPhrase = AFTERS[k][2]; } }
     var when = prettyDate(d) + ' · ' + prettyTime(t);
     var food = f + (emoji ? ' ' + emoji : '');
 
     document.getElementById('shareWhen').textContent = when;
     document.getElementById('sharePlace').textContent = p || '—';
     document.getElementById('shareFood').textContent = food;
+    document.getElementById('shareNext').textContent = n ? n + ' ' + nEmoji : '—';
     document.getElementById('shareNote').textContent = when + '\n' +
       (p ? 'at ' + p + '\n' : '') +
-      (f === 'I\'ll cook for you' ? 'and she\'s cooking for you' : 'and you\'re getting ' + food) + '\nsee you then x';
+      (f === 'I\'ll cook for you' ? 'and she\'s cooking for you' : 'and you\'re getting ' + food) + '\n' +
+      (nPhrase ? 'and then ' + nPhrase + ' ' + nEmoji + '\n' : '') +
+      'see you then x';
 
     var steps = document.querySelectorAll('.step');
     for (var s = 0; s < steps.length; s++) steps[s].classList.remove('on');
